@@ -58,10 +58,13 @@ if os.getenv("DB_NAME"):
         "PORT": os.getenv("DB_PORT", "5432"),
     }}
 else:
-    DATABASES = {"default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }}
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": "/tmp/db.sqlite3",  # Crucial: Keeps the SQLite database writable on Render
+        }
+    }
+
 
 AUTH_USER_MODEL = "accounts.User"
 TIME_ZONE = "Africa/Nairobi"
