@@ -13,8 +13,14 @@ export default function Login() {
     try {
       await login(form.username, form.password);
       navigate("/");
-    } catch {
-      setError("Invalid username or password");
+    } catch (err) {
+      if (err.response?.status === 401) {
+        setError("Invalid username or password");
+      } else if (err.response) {
+        setError("Login failed. Please try again.");
+      } else {
+        setError("Cannot reach the server. Please try again later.");
+      }
     }
   };
 
