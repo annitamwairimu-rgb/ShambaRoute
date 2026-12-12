@@ -99,3 +99,4 @@ MPESA_B2C_RESULT_URL = os.getenv("MPESA_B2C_RESULT_URL", "")
 MPESA_B2C_TIMEOUT_URL = os.getenv("MPESA_B2C_TIMEOUT_URL", "")
 MPESA_B2C_COMMAND_ID = os.getenv("MPESA_B2C_COMMAND_ID", "BusinessPayment")
 RETURN_MATCH_RADIUS_KM = float(os.getenv("RETURN_MATCH_RADIUS_KM", "25"))
+SESSION_ENGINE = "django.contrib.sessions.backends.cache"
