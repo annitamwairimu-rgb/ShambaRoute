@@ -1,0 +1,105 @@
+{% extends "admin/base.html" %}
+
+{% block title %}ShambaRoute Control Room | {{ title }}{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}" class="shamba-brand">
+    <span class="shamba-mark" aria-hidden="true">S</span>
+    <span class="shamba-wordmark">ShambaRoute<small>MARKETPLACE CONTROL ROOM</small></span>
+  </a>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  :root {
+    --primary: #236b49;
+    --secondary: #174c35;
+    --accent: #d99739;
+    --primary-fg: #fff;
+    --body-bg: #f4f7f1;
+    --body-fg: #24332a;
+    --body-quiet-color: #68776d;
+    --body-loud-color: #183d2b;
+    --header-bg: #143d2b;
+    --header-color: #fff;
+    --breadcrumbs-bg: #e7efe5;
+    --breadcrumbs-fg: #375944;
+    --link-fg: #236b49;
+    --link-hover-color: #174c35;
+    --hairline-color: #dce5dc;
+    --border-color: #dce5dc;
+    --default-button-bg: #e8f0e8;
+  }
+
+  body { background: var(--body-bg); }
+  #header {
+    min-height: 76px;
+    padding: 0 28px;
+    box-sizing: border-box;
+    background: linear-gradient(110deg, #143d2b, #20563b);
+    box-shadow: 0 3px 14px #153b2b24;
+  }
+  #branding { display: flex; align-items: center; min-height: 76px; }
+  #site-name { margin: 0; }
+  .shamba-brand { display: inline-flex; align-items: center; gap: 12px; color: #fff !important; text-decoration: none; }
+  .shamba-mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid #ffffff55;
+    border-radius: 14px 14px 14px 4px;
+    background: #ffffff16;
+    color: #e8bd72;
+    font-size: 23px;
+    font-weight: 800;
+  }
+  .shamba-wordmark { color: #fff; font-size: 20px; font-weight: 750; letter-spacing: -.35px; line-height: 1.1; }
+  .shamba-wordmark small { display: block; margin-top: 5px; color: #c5d6c9; font-size: 9px; font-weight: 650; letter-spacing: 1.35px; }
+  #user-tools { color: #d8e7dc; font-size: 12px; padding: 20px 0; }
+  #user-tools a { color: #fff; border-bottom-color: #a8c9b2; }
+  div.breadcrumbs { padding: 13px 30px; border-bottom: 1px solid var(--hairline-color); background: #fff; color: #53675a; }
+  #content { max-width: 1500px; margin: 0 auto; padding: 30px; }
+  #content h1 { margin: 0 0 22px; color: #183d2b; font-size: 26px; font-weight: 750; letter-spacing: -.5px; }
+  .module, #changelist, #changelist-filter, .inline-group {
+    overflow: hidden;
+    border: 1px solid var(--hairline-color);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 5px 18px #203c2810;
+  }
+  .module h2, .module caption, .inline-group h2 {
+    padding: 14px 17px;
+    background: #e9f1e8;
+    color: #244b34;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .45px;
+    text-transform: uppercase;
+  }
+  #content-main .module table th, #content-main .module table td { padding: 12px 15px; }
+  #content-main .module table tr + tr { border-top: 1px solid #edf1ed; }
+  #content-main .module table th a { color: #244b34; font-weight: 700; }
+  #content-main .module table td a { font-weight: 600; }
+  .object-tools a, .button, input[type=submit], button {
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: #236b49 !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    padding: 9px 14px !important;
+  }
+  .object-tools a:hover, .button:hover, input[type=submit]:hover, button:hover { background: #174c35 !important; }
+  .paginator, .submit-row { border-color: var(--hairline-color); background: #f8faf7; }
+  @media (max-width: 767px) {
+    #header { padding: 0 16px; }
+    #content { padding: 20px 14px; }
+    div.breadcrumbs { padding: 11px 16px; }
+    .shamba-wordmark { font-size: 17px; }
+    #user-tools { padding: 12px 0; }
+  }
+</style>
+{% endblock %}
